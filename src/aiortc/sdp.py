@@ -487,9 +487,10 @@ class SessionDescription:
                     elif attr == "msid":
                         current_media.msid = value
                     elif attr == "rtcp":
-                        port, rest = value.split(" ", 1)
-                        current_media.rtcp_port = int(port)
-                        current_media.rtcp_host = ipaddress_from_sdp(rest)
+                        value = value.split(" ", 1)
+                        current_media.rtcp_port = int(value[0])
+                        if len(value) > 1:
+                            current_media.rtcp_host = ipaddress_from_sdp(value[1])
                     elif attr == "rtcp-mux":
                         current_media.rtcp_mux = True
                     elif attr == "setup":
